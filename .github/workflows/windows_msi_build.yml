@@ -13,21 +13,22 @@ jobs:
     - name: Setup MSYS2
       uses: msys2/setup-msys2@v2
       with:
+        msystem: UCRT64
         install: >-
           git
           base-devel
           gcc
           bc
         pacboy: >-
-          msitools:x
-          meson:x
-          vala:x
-          jq:x
-          libgsf:x
-          gcab:x
-          gcc:x
-          gobject-introspection:x
-          python3:p
+          msitools:p
+          meson:p
+          vala:p
+          jq:p
+          libgsf:p
+          gcab:p
+          gcc:p
+          gobject-introspection:p
+          python:p
 
     - uses: actions/checkout@v6
     - name: '🚧 Build package'

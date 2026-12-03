@@ -23,7 +23,8 @@ INSTPREFIX="$DESTDIR/$PREFIX/"
 readarray -t FILES < <(find "$INSTPREFIX")
 
 # Convert to windows paths if necessary
-if [ "$MSYSTEM" == "MINGW64" ]; then
+if [ -n "${MINGW_PREFIX:-}" ]
+then
     INSTPREFIX="$(cygpath -w "$INSTPREFIX")"
     readarray -t FILES < <(cygpath -w "${FILES[@]}")
 fi
@@ -38,7 +39,7 @@ printf '%s\n' "${FILES[@]}" | wixl-heat -p "$INSTPREFIX" \
 
 # Generate the MSI file
 wixl -v --ext ui --arch x64 \
-    --extdir /mingw64/share/wixl-0.106/ext \
+    --extdir "${MINGW_PREFIX:-/usr}/share/wixl-0.106/ext" \
     -D SourceDir="$INSTPREFIX" \
     -D ProductIcon="$PWD/icons/st-logo-128.ico" \
     "$BUILDDIR/packaging/windows/syncthing-gtk.wxs" \
