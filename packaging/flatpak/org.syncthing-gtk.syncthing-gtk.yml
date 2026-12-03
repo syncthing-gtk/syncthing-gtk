@@ -1,7 +1,7 @@
 app-id: org.syncthinggtk.Syncthing-Gtk
 
 runtime: org.gnome.Platform
-runtime-version: '43'
+runtime-version: '51'
 sdk: org.gnome.Sdk
 sdk-extensions:
   - org.freedesktop.Sdk.Extension.rust-stable
