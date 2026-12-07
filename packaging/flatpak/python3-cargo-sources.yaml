@@ -19,8 +19,8 @@ modules:
           name: semantic_version
       - type: file
         url: 
-          https://files.pythonhosted.org/packages/68/ba/b31781d61bf9ee3c232a1d1160db11c11cdeae1d44e06c90723b25a8279f/setuptools_rust-1.13.0.tar.gz
-        sha256: f2afcf4baeee689910ce49cfa8aad4e08cce72f417449bcc32891b8664fdc726
+          https://files.pythonhosted.org/packages/e0/16/250584d5e4838b75d6475a07a89bacb2f36272d97314f68fd1e895d38831/setuptools_rust-1.14.0.tar.gz
+        sha256: 506bcfa4431dfdc864b669e254c5573e309adce30802b2c41a736804d0450135
         x-checker-data:
           type: pypi
           name: setuptools-rust
