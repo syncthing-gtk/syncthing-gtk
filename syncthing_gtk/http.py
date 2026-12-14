@@ -155,6 +155,7 @@ class RESTRequest(Gio.SocketClient):
         if headers is None:
             return
         # Parse response and call callback
+        log.debug("GET /rest/%s -> %s, %d bytes: %.1000r", self._command, headers[0], len(response), response)
         try:
             rdata = json.loads(response)
         except IndexError:  # No data
