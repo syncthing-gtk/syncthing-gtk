@@ -25,8 +25,8 @@ build-commands:
 sources:
   - type: archive
     url: 
-      https://github.com/syncthing/syncthing/releases/download/v2.1.7/syncthing-source-v2.1.7.tar.gz
-    sha256: 5b84abd0e8b187f618fb2c38c37fa37ce0b377a275d3e0b981bad94176a24afa
+      https://github.com/syncthing/syncthing/releases/download/v2.2.0/syncthing-source-v2.2.0.tar.gz
+    sha256: 52c5d17cb293e491485f284f4148cb9d0379c68c087179d350ee7bbb993b5540
     x-checker-data:
       type: anitya
       project-id: 11814
