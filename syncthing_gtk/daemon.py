@@ -710,6 +710,18 @@ class Daemon(GObject.GObject, TimerManager):
         Called when configuration is loaded from syncthing daemon.
         After configuration is successfully parsed, app starts querying for events
         """
+        if not self._connected and not all(k in config for k in ("folders", "devices", "options")):
+            # This is not a configuration. For example, while Syncthing is
+            # migrating its database, it answers every REST request with HTTP 200
+            # and a plain-text progress page, which ends up here as {"data": ...}.
+            # The daemon is not usable yet, so just ask again a bit later.
+            log.warning(
+                "Daemon returned something that is not a configuration, retrying (%.200r)",
+                config.get("data", sorted(k for k in config if isinstance(k, str))),
+            )
+            r = RESTRequest(self, "system/config", self._syncthing_cb_config, self._syncthing_cb_config_error)
+            self.timer("config", self._refresh_interval * 5, r.start)
+            return
         if not self._connected:
             self._connected = True
             self.emit("connected")
