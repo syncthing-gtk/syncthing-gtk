@@ -514,7 +514,8 @@ class Daemon(GObject.GObject, TimerManager):
         cons = data["connections"]
         # Use my own device for totals, if it is already known
         # It it is not known, just skip totals for now
-        if self._my_id is not None:
+        # (Newer Syncthing versions don't list the local device in 'connections')
+        if self._my_id is not None and self._my_id in cons:
             cons[self._my_id].update(data["total"])
 
         for id in cons:
