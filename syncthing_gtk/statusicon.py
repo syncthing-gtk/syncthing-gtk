@@ -142,7 +142,17 @@ class StatusIcon(GObject.GObject):
         """
         if icon:
             self.__icon = icon
-        return self.__icon
+        name = self.__icon
+        app_id = os.environ.get("FLATPAK_ID")
+        if app_id and name.startswith("si-syncthing"):
+            # The desktop's tray lives outside of the sandbox and can only use
+            # icons that Flatpak exported, and Flatpak only exports icons
+            # whose name starts with the application ID. The Flatpak build
+            # installs copies of the icons under such names, so use them.
+            prefixed = app_id + name[len("si-syncthing") :]
+            if Gtk.IconTheme.get_default().has_icon(prefixed):
+                return prefixed
+        return name
 
     def _get_text(self, text=None):
         """
